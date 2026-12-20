@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cafeteria artesanal e espaço de trabalho em São Paulo.">
+  <title>Cafeteria Grão &amp; Código | Cafés Especiais</title>
+</head>
+<body>
+
+  <!-- Cabeçalho principal com navegação -->
+  <header>
+    <h1>Cafeteria Grão &amp; Código</h1>
+    <p>O melhor café especial para acompanhar suas linhas de código.</p>
+    
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#sobre">Nossa História</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#reserva">Reservar Mesa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr>
+
+  <!-- Conteúdo principal único da página -->
+  <main>
+
+    <!-- Seção Sobre + Mídia nativa -->
+    <section id="sobre">
+      <h2>Nossa História</h2>
+      <p>Fundada em 2026, unimos grãos selecionados de pequenos produtores brasileiros a um ambiente tranquilo com Wi-Fi rápido.</p>
+      
+      <!-- Uso semântico de imagem com legenda -->
+      <figure>
+        <img src="https://placeholder.com" alt="Xícara de café expresso com arte no leite sobre mesa de madeira" width="600" height="300">
+        <figcaption>Nosso clássico Latte Art preparado na hora.</figcaption>
+      </figure>
+
+      <!-- Áudio ambiente (recurso nativo do HTML5) -->
+      <p>Ouça um pouco do som ambiente da nossa cafeteria:</p>
+      <audio controls>
+        <source src="som-cafeteria.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
+    </section>
+
+    <hr>
+
+    <!-- Seção Cardápio usando Articles para itens independentes -->
+    <section id="cardapio">
+      <h2>Destaques do Cardápio</h2>
+
+      <article>
+        <h3>Espresso Duplo</h3>
+        <p>Extração intensa de grãos 100% arábica com notas de chocolate amargo.</p>
+        <p><strong>Preço:</strong> R$ 9,00</p>
+      </article>
+
+      <article>
+        <h3>Cappuccino Cremoso</h3>
+        <p>Espresso, leite vaporizado na temperatura ideal e um toque de cacau em pó.</p>
+        <p><strong>Preço:</strong> R$ 14,50</p>
+      </article>
+
+      <article>
+        <h3>Pão de Queijo da Serra</h3>
+        <p>Receita tradicional mineira assada na hora, crocante por fora e macia por dentro.</p>
+        <p><strong>Preço:</strong> R$ 8,00</p>
+      </article>
+    </section>
+
+    <hr>
+
+    <!-- Seção Horários usando Tabela Semântica (para dados tabulares) -->
+    <section id="horarios">
+      <h2>Horário de Funcionamento</h2>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Dia da Semana</th>
+            <th>Abertura</th>
+            <th>Fechamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Segunda a Sexta</td>
+            <td>07:30</td>
+            <td>20:00</td>
+          </tr>
+          <tr>
+            <td>Sábado</td>
+            <td>08:30</td>
+            <td>18:00</td>
+          </tr>
+          <tr>
+            <td>Domingo</td>
+            <td colspan="2">Fechado</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- Seção Formulário com validações nativas do HTML5 -->
+    <section id="reserva">
+      <h2>Reserve uma Mesa ou Espaço de Trabalho</h2>
+      <form action="#" method="post">
+        
+        <p>
+          <label for="nome">Nome completo:</label><br>
+          <input type="text" id="nome" name="nome" placeholder="Ex: Ana Silva" required>
+        </p>
+
+        <p>
+          <label for="email">E-mail:</label><br>
+          <input type="email" id="email" name="email" placeholder="ana@email.com" required>
+        </p>
+
+        <p>
+          <label for="data">Data da reserva:</label><br>
+          <input type="date" id="data" name="data" required>
+        </p>
+
+        <p>
+          <label for="pessoas">Número de pessoas:</label><br>
+          <input type="number" id="pessoas" name="pessoas" min="1" max="10" value="2" required>
+        </p>
+
+        <p>
+          <label for="ambiente">Preferência de ambiente:</label><br>
+          <select id="ambiente" name="ambiente">
+            <option value="salao">Salão Principal</option>
+            <option value="coworking">Área Coworking (com tomadas)</option>
+            <option value="varanda">Varanda Externa</option>
+          </select>
+        </p>
+
+        <button type="submit">Confirmar Reserva</button>
+      </form>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <!-- Conteúdo complementar lateral -->
+  <aside>
+    <h3>Dica do Barista</h3>
+    <p>Experimente pedir seu café coado no método V60 para sentir melhor a acidez natural do grão.</p>
+  </aside>
+
+  <hr>
+
+  <!-- Rodapé com informações de contato semânticas -->
+  <footer>
+    <address>
+      Rua dos Desenvolvedores, 123 - São Paulo, SP<br>
+      Telefone: <a href="tel:+5511999999999">(11) 99999-9999</a>
+    </address>
+    <p><small>&copy; 2026 Cafeteria Grão &amp; Código. Projeto de portfólio em HTML5 puro.</small></p>
+  </footer>
+
+</body>
+</html>
