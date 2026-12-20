@@ -1,169 +1,1342 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cafeteria artesanal e espaço de trabalho em São Paulo.">
-  <title>Cafeteria Grão &amp; Código | Cafés Especiais</title>
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTOMO | Software Solutions & Automação Inteligente</title>
+  <meta name="description" content="Transformamos processos complexos e manuais em sistemas rápidos, integrados e autônomos — de operações enxutas a grandes corporações." />
 
-  <!-- Cabeçalho principal com navegação -->
-  <header>
-    <h1>Cafeteria Grão &amp; Código</h1>
-    <p>O melhor café especial para acompanhar suas linhas de código.</p>
-    
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="#sobre">Nossa História</a></li>
-        <li><a href="#cardapio">Cardápio</a></li>
-        <li><a href="#horarios">Horários</a></li>
-        <li><a href="#reserva">Reservar Mesa</a></li>
-      </ul>
-    </nav>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            otomo: {
+              navy: '#0F172A',
+              deep: '#12263A',
+              teal: '#2B86AD',
+              cyan: '#56B4D3',
+              sky: '#0EA5E9',
+              surface: '#F8FAFC',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            'glow': '0 0 30px -5px rgba(86, 180, 211, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Padrão de grade técnica sutil */
+    .bg-tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    }
+
+    .bg-tech-grid-dark {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Animação de fluxo contínuo */
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .animate-flow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    /* Reveal suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Range sliders customizados */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #CBD5E1;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #2B86AD;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(43, 134, 173, 0.5);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-otomo-surface text-slate-800 antialiased selection:bg-sky-500/20 selection:text-sky-900 overflow-x-hidden">
+
+  <!-- ==================== 1. NAVBAR FIXA COM LOGOTIPO FIEL AO ORIGINAL ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo OTOMO Fiel ao Original -->
+        <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="relative w-12 h-11 flex items-center justify-center shrink-0">
+            <!-- SVG de alta precisão fiel ao símbolo original da OTOMO -->
+            <svg viewBox="0 0 120 105" class="w-12 h-11 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ringTopGrad" x1="25" y1="20" x2="90" y2="35" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#12263A" />
+                  <stop offset="50%" stop-color="#2B86AD" />
+                  <stop offset="100%" stop-color="#7DD3FC" />
+                </linearGradient>
+                <linearGradient id="ringBottomGrad" x1="35" y1="88" x2="95" y2="45" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#12263A" />
+                  <stop offset="65%" stop-color="#1E4E6E" />
+                  <stop offset="100%" stop-color="#56B4D3" />
+                </linearGradient>
+                <linearGradient id="traceCyanGrad" x1="60" y1="50" x2="108" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#12263A" />
+                  <stop offset="45%" stop-color="#2B86AD" />
+                  <stop offset="100%" stop-color="#7DD3FC" />
+                </linearGradient>
+                <linearGradient id="traceDarkGrad" x1="15" y1="88" x2="55" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#12263A" />
+                  <stop offset="70%" stop-color="#2B86AD" />
+                  <stop offset="100%" stop-color="#7DD3FC" />
+                </linearGradient>
+              </defs>
+
+              <!-- Arco Superior Externo e Interno (Aberto para passagem das trilhas) -->
+              <path d="M 35 42 A 28 28 0 0 1 82 24" stroke="url(#ringTopGrad)" stroke-width="6.2" stroke-linecap="round"/>
+              <path d="M 43 44 A 19 19 0 0 1 73 30" stroke="#56B4D3" stroke-width="4.2" stroke-linecap="round" opacity="0.9"/>
+
+              <!-- Arco Inferior Externo e Interno -->
+              <path d="M 88 53 A 28 28 0 0 1 39 78" stroke="url(#ringBottomGrad)" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M 79 54 A 19 19 0 0 1 46 70" stroke="#94A3B8" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+
+              <!-- Trilha Superior Direita (Nó superior menor) -->
+              <path d="M 62 39 L 87 18" stroke="#2B86AD" stroke-width="4.6" stroke-linecap="round"/>
+              <circle cx="90" cy="15.5" r="4.8" fill="#E0F2FE" stroke="#2B86AD" stroke-width="3.2"/>
+
+              <!-- Trilha Principal Diagonal Direita (Nó interno central -> Nó superior direito grande) -->
+              <path d="M 65 51 L 103 18" stroke="url(#traceCyanGrad)" stroke-width="5.8" stroke-linecap="round"/>
+              <circle cx="63" cy="52.5" r="6.2" fill="#E0F2FE" stroke="#12263A" stroke-width="3.6"/>
+              <circle cx="105.5" cy="15.5" r="6.8" fill="#E0F2FE" stroke="#56B4D3" stroke-width="3.8"/>
+
+              <!-- Trilha Inferior Direita (Nó médio direito) -->
+              <path d="M 74 58 L 99 36" stroke="#2B86AD" stroke-width="4.8" stroke-linecap="round"/>
+              <circle cx="102" cy="33.5" r="5.5" fill="#E0F2FE" stroke="#2B86AD" stroke-width="3.4"/>
+
+              <!-- Trilha Superior Esquerda (Dobrada com nó esquerdo superior) -->
+              <path d="M 55 43 L 36 43 L 18 43" stroke="#12263A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14" cy="43" r="5.6" fill="#56B4D3" stroke="#12263A" stroke-width="3.5"/>
+
+              <!-- Trilha Central Esquerda (Nó interno central esquerdo -> Nó esquerdo médio) -->
+              <path d="M 48 51 L 19 75" stroke="url(#traceDarkGrad)" stroke-width="5.6" stroke-linecap="round"/>
+              <circle cx="50" cy="49.5" r="6.2" fill="#BAE6FD" stroke="#2B86AD" stroke-width="3.6"/>
+              <circle cx="16" cy="77.5" r="5.8" fill="#56B4D3" stroke="#12263A" stroke-width="3.5"/>
+
+              <!-- Ponto luminoso intermediário na trilha esquerda -->
+              <circle cx="31" cy="65" r="4.4" fill="#FFFFFF" stroke="#56B4D3" stroke-width="2.8"/>
+
+              <!-- Trilha Inferior Esquerda (Contorno inferior -> Nó esquerdo inferior) -->
+              <path d="M 68 65 L 44 65 L 25 89" stroke="#12263A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22.5" cy="92" r="5.6" fill="#7DD3FC" stroke="#12263A" stroke-width="3.5"/>
+
+              <!-- Traços paralelos de velocidade/movimento (detalhe característico do logo original) -->
+              <line x1="96" y1="10" x2="101" y2="10" stroke="#56B4D3" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="109" y1="26" x2="114" y2="26" stroke="#56B4D3" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="17" y1="33" x2="22" y2="33" stroke="#2B86AD" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Tipografia Geométrica Fiel ao Original -->
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-[1.45rem] tracking-[0.14em] text-[#1D1D1B]">OTOMO</span>
+            <span class="font-sans font-medium text-[11px] tracking-[0.03em] text-slate-600 mt-0.5">Software Solutions</span>
+          </div>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#logica" class="hover:text-otomo-navy transition-colors">Como Pensamos</a>
+          <a href="#simulador" class="hover:text-otomo-navy transition-colors flex items-center gap-1.5">
+            <span>Simulador de Escala</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-otomo-teal animate-pulse"></span>
+          </a>
+          <a href="#solucoes" class="hover:text-otomo-navy transition-colors">Soluções</a>
+          <a href="#metodologia" class="hover:text-otomo-navy transition-colors">Metodologia</a>
+        </nav>
+
+        <!-- Botão CTA + Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <button onclick="openDiagnosticModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-otomo-navy hover:bg-otomo-deep text-white text-sm font-medium shadow-sm hover:shadow transition-all cursor-pointer">
+            <span>Iniciar Diagnóstico</span>
+            <svg class="w-4 h-4 text-otomo-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <!-- Botão Mobile Menu -->
+          <button id="mobileMenuBtn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Expandível -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#logica" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Como Pensamos</a>
+      <a href="#simulador" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Simulador de Escala</a>
+      <a href="#solucoes" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Soluções Sob Medida</a>
+      <a href="#metodologia" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Metodologia</a>
+      <div class="pt-2">
+        <button onclick="openDiagnosticModal()" class="w-full py-3 rounded-xl bg-otomo-navy text-white text-sm font-semibold">
+          Iniciar Diagnóstico Rápido
+        </button>
+      </div>
+    </div>
   </header>
 
-  <hr>
+  <!-- ==================== 2. HERO SECTION DE ALTO IMPACTO ==================== -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-tech-grid overflow-hidden">
+    <!-- Glow radial decorativo sutil -->
+    <div class="absolute -top-24 right-0 w-[520px] h-[520px] bg-otomo-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-40 -left-24 w-[400px] h-[400px] bg-otomo-teal/10 rounded-full blur-3xl pointer-events-none"></div>
 
-  <!-- Conteúdo principal único da página -->
-  <main>
-
-    <!-- Seção Sobre + Mídia nativa -->
-    <section id="sobre">
-      <h2>Nossa História</h2>
-      <p>Fundada em 2026, unimos grãos selecionados de pequenos produtores brasileiros a um ambiente tranquilo com Wi-Fi rápido.</p>
-      
-      <!-- Uso semântico de imagem com legenda -->
-      <figure>
-        <img src="https://placeholder.com" alt="Xícara de café expresso com arte no leite sobre mesa de madeira" width="600" height="300">
-        <figcaption>Nosso clássico Latte Art preparado na hora.</figcaption>
-      </figure>
-
-      <!-- Áudio ambiente (recurso nativo do HTML5) -->
-      <p>Ouça um pouco do som ambiente da nossa cafeteria:</p>
-      <audio controls>
-        <source src="som-cafeteria.mp3" type="audio/mpeg">
-        Seu navegador não suporta o elemento de áudio.
-      </audio>
-    </section>
-
-    <hr>
-
-    <!-- Seção Cardápio usando Articles para itens independentes -->
-    <section id="cardapio">
-      <h2>Destaques do Cardápio</h2>
-
-      <article>
-        <h3>Espresso Duplo</h3>
-        <p>Extração intensa de grãos 100% arábica com notas de chocolate amargo.</p>
-        <p><strong>Preço:</strong> R$ 9,00</p>
-      </article>
-
-      <article>
-        <h3>Cappuccino Cremoso</h3>
-        <p>Espresso, leite vaporizado na temperatura ideal e um toque de cacau em pó.</p>
-        <p><strong>Preço:</strong> R$ 14,50</p>
-      </article>
-
-      <article>
-        <h3>Pão de Queijo da Serra</h3>
-        <p>Receita tradicional mineira assada na hora, crocante por fora e macia por dentro.</p>
-        <p><strong>Preço:</strong> R$ 8,00</p>
-      </article>
-    </section>
-
-    <hr>
-
-    <!-- Seção Horários usando Tabela Semântica (para dados tabulares) -->
-    <section id="horarios">
-      <h2>Horário de Funcionamento</h2>
-      <table border="1">
-        <thead>
-          <tr>
-            <th>Dia da Semana</th>
-            <th>Abertura</th>
-            <th>Fechamento</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Segunda a Sexta</td>
-            <td>07:30</td>
-            <td>20:00</td>
-          </tr>
-          <tr>
-            <td>Sábado</td>
-            <td>08:30</td>
-            <td>18:00</td>
-          </tr>
-          <tr>
-            <td>Domingo</td>
-            <td colspan="2">Fechado</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <hr>
-
-    <!-- Seção Formulário com validações nativas do HTML5 -->
-    <section id="reserva">
-      <h2>Reserve uma Mesa ou Espaço de Trabalho</h2>
-      <form action="#" method="post">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         
-        <p>
-          <label for="nome">Nome completo:</label><br>
-          <input type="text" id="nome" name="nome" placeholder="Ex: Ana Silva" required>
+        <!-- Coluna Esquerda: Copywriting Estratégico -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-otomo-teal animate-ping"></span>
+            <span class="text-xs font-mono font-medium text-slate-700 tracking-tight">Engenharia Lógica & Automação para Qualquer Escala</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-otomo-navy leading-[1.12] tracking-tight">
+            Transformamos processos complexos em sistemas <span class="text-transparent bg-clip-text bg-gradient-to-r from-otomo-teal to-otomo-cyan">rápidos e autônomos.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            De operações enxutas que precisam eliminar planilhas até grandes empresas com alto volume de dados: aplicamos lógica pura e automação inteligente para fazer sua operação rodar em milissegundos.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a href="#simulador" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-otomo-navy hover:bg-otomo-deep text-white font-semibold text-sm shadow-lg shadow-slate-900/15 hover:shadow-xl transition-all">
+              <span>Simular Para o Porte da Minha Empresa</span>
+              <svg class="w-4 h-4 text-otomo-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </a>
+            <a href="#solucoes" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 shadow-xs transition-all">
+              <span>Explorar Soluções</span>
+            </a>
+          </div>
+
+          <!-- Métricas de Engenharia Enxuta -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 max-w-lg">
+            <div>
+              <div class="font-mono font-bold text-xl sm:text-2xl text-otomo-navy">-85%</div>
+              <div class="text-xs text-slate-500 mt-0.5">Tarefas manuais</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-xl sm:text-2xl text-otomo-teal">&lt; 120ms</div>
+              <div class="text-xs text-slate-500 mt-0.5">Latência de fluxo</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-xl sm:text-2xl text-otomo-navy">100%</div>
+              <div class="text-xs text-slate-500 mt-0.5">Arquitetura escalável</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Painel Interativo de Fluxo Lógico em Tempo Real -->
+        <div class="lg:col-span-6">
+          <div class="bg-otomo-navy rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-800 text-white relative overflow-hidden">
+            <!-- Barra superior estilo terminal/sistema -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 font-mono text-xs text-slate-400">otomo.engine // core_pipeline</span>
+              </div>
+              <button id="triggerPulseBtn" class="px-2.5 py-1 rounded-lg bg-otomo-teal/20 hover:bg-otomo-teal/35 border border-otomo-cyan/40 text-sky-300 font-mono text-[11px] transition-colors cursor-pointer">
+                ▶ Simular Ciclo
+              </button>
+            </div>
+
+            <!-- Arquitetura Visual: Input -> Motor Lógico -> Execução -->
+            <div class="space-y-4">
+              
+              <!-- Bloco 1: Input Fragmentado -->
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono text-amber-400">01. ENTRADA DE DADOS</div>
+                    <div class="text-sm font-medium text-slate-200">Pedidos, Planilhas, WhatsApp & ERPs</div>
+                  </div>
+                </div>
+                <span id="heroInputStatus" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">248 eventos/min</span>
+              </div>
+
+              <!-- Conector Lógico Animado -->
+              <div class="flex justify-center -my-1">
+                <svg class="w-6 h-8 text-otomo-cyan" viewBox="0 0 24 32" fill="none">
+                  <line x1="12" y1="0" x2="12" y2="32" stroke="currentColor" stroke-width="2" class="animate-flow" />
+                </svg>
+              </div>
+
+              <!-- Bloco 2: Motor Lógico OTOMO -->
+              <div class="p-4 rounded-xl bg-gradient-to-r from-otomo-deep to-slate-900 border border-otomo-cyan/40 shadow-glow relative">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-otomo-teal/25 border border-otomo-cyan/40 flex items-center justify-center text-sky-300">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="text-xs font-mono text-otomo-cyan">02. MOTOR LÓGICO OTOMO</div>
+                      <div class="text-sm font-semibold text-white">Validação, Regras de Negócio & Orquestração</div>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    ONLINE
+                  </span>
+                </div>
+                <!-- Tags técnicas -->
+                <div class="mt-3 pt-3 border-t border-slate-700/60 flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+                  <span class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700">APIs & Webhooks</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700">Auto-Conciliação</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700">Zero Retrabalho</span>
+                </div>
+              </div>
+
+              <!-- Conector Lógico Animado -->
+              <div class="flex justify-center -my-1">
+                <svg class="w-6 h-8 text-emerald-400" viewBox="0 0 24 32" fill="none">
+                  <line x1="12" y1="0" x2="12" y2="32" stroke="currentColor" stroke-width="2" class="animate-flow" />
+                </svg>
+              </div>
+
+              <!-- Bloco 3: Saída Automatizada -->
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono text-emerald-400">03. EXECUÇÃO AUTÔNOMA</div>
+                    <div class="text-sm font-medium text-slate-200">Faturamento, Notificação & Painel Real-Time</div>
+                  </div>
+                </div>
+                <span id="heroLatencyBadge" class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0.08s • 0 erros</span>
+              </div>
+            </div>
+
+            <!-- Log live no rodapé do card -->
+            <div id="heroLiveLog" class="mt-5 pt-3 border-t border-slate-800/90 font-mono text-[11px] text-slate-400 flex items-center justify-between">
+              <span>[OK] Sincronização concluída sem intervenção humana</span>
+              <span class="text-otomo-cyan">100% Automatizado</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. A LÓGICA POR TRÁS DA EFICIÊNCIA (3 PILARES) ==================== -->
+  <section id="logica" class="py-20 lg:py-28 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-otomo-teal">Filosofia de Engenharia</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-otomo-navy mt-2 tracking-tight">
+          A lógica por trás da eficiência operacional.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Não escrevemos código para digitalizar a bagunça. Primeiro redesenhamos a lógica do seu fluxo para eliminar etapas inúteis; depois construímos o software exato para executá-lo em velocidade máxima.
         </p>
+      </div>
 
-        <p>
-          <label for="email">E-mail:</label><br>
-          <input type="email" id="email" name="email" placeholder="ana@email.com" required>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-12">
+        
+        <!-- Pilar 1 -->
+        <div class="reveal group p-7 rounded-2xl bg-otomo-surface border border-slate-200/80 hover:border-otomo-cyan/60 hover:bg-white hover:shadow-soft transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-otomo-navy text-otomo-cyan flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 4h6m-3-3v6" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-otomo-teal font-medium mb-1">PILAR 01</div>
+          <h3 class="font-display font-bold text-xl text-otomo-navy mb-3">Arquitetura Orientada a Fluxo</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mapeamos cada decisão, gargalo e dependência antes da primeira linha de código. Transformamos regras de negócio complexas em árvores lógicas claras e previsíveis.
+          </p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="reveal group p-7 rounded-2xl bg-otomo-surface border border-slate-200/80 hover:border-otomo-cyan/60 hover:bg-white hover:shadow-soft transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-otomo-navy text-otomo-cyan flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-otomo-teal font-medium mb-1">PILAR 02</div>
+          <h3 class="font-display font-bold text-xl text-otomo-navy mb-3">Automação Radical</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Se uma tarefa segue um padrão lógico, ela não deve ocupar o tempo da sua equipe. Conectamos ERPs, CRMs, WhatsApp e bancos de dados para operar sem digitação manual.
+          </p>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="reveal group p-7 rounded-2xl bg-otomo-surface border border-slate-200/80 hover:border-otomo-cyan/60 hover:bg-white hover:shadow-soft transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-otomo-navy text-otomo-cyan flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-otomo-teal font-medium mb-1">PILAR 03</div>
+          <h3 class="font-display font-bold text-xl text-otomo-navy mb-3">Escalabilidade Modular</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            A mesma precisão lógica serve tanto a uma operação enxuta de 3 pessoas quanto a uma corporação com milhares de transações simultâneas — crescendo no ritmo do seu negócio.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SIMULADOR DE ESCALA & TRANSFORMAÇÃO DE PROCESSOS ==================== -->
+  <section id="simulador" class="py-20 lg:py-28 bg-otomo-surface bg-tech-grid relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-otomo-teal bg-otomo-teal/10 px-3 py-1 rounded-full">
+          Engenharia Adaptável • Pequenos a Grandes Negócios
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-otomo-navy mt-3 tracking-tight">
+          Simulador de Escala & Transformação de Processos
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg mt-3">
+          Escolha o porte da sua operação e o gargalo atual. Veja como a lógica da OTOMO se adapta com agilidade para empresas enxutas ou estruturas de alto volume.
         </p>
+      </div>
 
-        <p>
-          <label for="data">Data da reserva:</label><br>
-          <input type="date" id="data" name="data" required>
+      <!-- Painel do Simulador -->
+      <div class="mt-12 bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-8 lg:p-10 reveal">
+        
+        <!-- PASSO 1: SELETOR DE PORTE DA OPERAÇÃO -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <label class="block text-xs font-mono uppercase tracking-wider text-slate-500">
+              1. Selecione o porte e momento da sua operação:
+            </label>
+            <span id="tierSubtitleBadge" class="text-xs font-mono text-otomo-teal font-medium">
+              Foco: Agilidade imediata sem depender de equipe interna de TI
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="tierButtons">
+            <!-- Porte 1: Pequeno Negócio -->
+            <button type="button" data-tier="pequeno" class="tier-btn active text-left p-4 sm:p-5 rounded-2xl border-2 border-otomo-teal bg-sky-50/60 transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-otomo-teal text-white">Pequeno Negócio</span>
+                <span class="font-mono text-xs text-slate-500">1 a 10 pessoas</span>
+              </div>
+              <div class="font-display font-bold text-base text-otomo-navy mt-2.5">Operação Enxuta & Ágil</div>
+              <div class="text-xs text-slate-600 mt-1 leading-relaxed">Elimine planilhas manuais, automatize o WhatsApp e ganhe velocidade sem inflar custos.</div>
+            </button>
+
+            <!-- Porte 2: Média Empresa -->
+            <button type="button" data-tier="medio" class="tier-btn text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-700">Média Empresa</span>
+                <span class="font-mono text-xs text-slate-500">11 a 80 pessoas</span>
+              </div>
+              <div class="font-display font-bold text-base text-otomo-navy mt-2.5">Crescimento & Integração</div>
+              <div class="text-xs text-slate-600 mt-1 leading-relaxed">Conecte ERP, CRM, financeiro e logística em um fluxo único com painéis em tempo real.</div>
+            </button>
+
+            <!-- Porte 3: Grande Operação / Enterprise -->
+            <button type="button" data-tier="grande" class="tier-btn text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-700">Grande Operação</span>
+                <span class="font-mono text-xs text-slate-500">80+ pessoas / Alto Volume</span>
+              </div>
+              <div class="font-display font-bold text-base text-otomo-navy mt-2.5">Escala Crítica & Enterprise</div>
+              <div class="text-xs text-slate-600 mt-1 leading-relaxed">Orquestração de APIs de alta disponibilidade, filas assíncronas e regras complexas 24/7.</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSO 2: SELETOR DE CENÁRIO DE PROCESSO -->
+        <div class="mt-7 pt-7 border-t border-slate-100">
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-3">
+            2. Escolha o processo que deseja automatizar:
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="scenarioButtons">
+            <button type="button" data-scenario="cotacao" class="scenario-btn active text-left p-4 rounded-xl border-2 border-otomo-navy bg-otomo-navy text-white transition-all cursor-pointer">
+              <div class="font-display font-bold text-sm">Cotação & Logística</div>
+              <div class="text-xs text-slate-300 mt-1">Cálculo de frete, regras e emissão</div>
+            </button>
+            <button type="button" data-scenario="atendimento" class="scenario-btn text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all cursor-pointer">
+              <div class="font-display font-bold text-sm">Atendimento & Triagem</div>
+              <div class="text-xs text-slate-500 mt-1">Qualificação de leads e agendamentos</div>
+            </button>
+            <button type="button" data-scenario="financeiro" class="scenario-btn text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all cursor-pointer">
+              <div class="font-display font-bold text-sm">Conciliação Financeira</div>
+              <div class="text-xs text-slate-500 mt-1">Notas fiscais, boletos e baixa no ERP</div>
+            </button>
+            <button type="button" data-scenario="estoque" class="scenario-btn text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all cursor-pointer">
+              <div class="font-display font-bold text-sm">Estoque & Pedidos</div>
+              <div class="text-xs text-slate-500 mt-1">Sincronização multicanal e reposição</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSO 3: SLIDERS + ARQUITETURA ADAPTADA + RESULTADOS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 pt-8 border-t border-slate-100 items-start">
+          
+          <!-- Controles e Arquitetura Recomendada (5 colunas) -->
+          <div class="lg:col-span-5 space-y-5 bg-slate-50/90 p-6 rounded-2xl border border-slate-200/70">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="hoursSlider" class="text-sm font-semibold text-otomo-navy">Horas manuais por semana (por pessoa)</label>
+                <span id="hoursValue" class="font-mono font-bold text-sm px-2.5 py-0.5 rounded bg-otomo-teal/15 text-otomo-teal">12h / sem</span>
+              </div>
+              <input id="hoursSlider" type="range" min="2" max="40" value="12" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                <span>2h</span>
+                <span>20h</span>
+                <span>40h</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="teamSlider" class="text-sm font-semibold text-otomo-navy">Pessoas envolvidas no processo</label>
+                <span id="teamValue" class="font-mono font-bold text-sm px-2.5 py-0.5 rounded bg-otomo-teal/15 text-otomo-teal">3 pessoas</span>
+              </div>
+              <input id="teamSlider" type="range" min="1" max="50" value="3" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                <span>1 pessoa</span>
+                <span>25 pessoas</span>
+                <span>50 pessoas</span>
+              </div>
+            </div>
+
+            <!-- Card Dinâmico: Arquitetura OTOMO para o Porte Escolhido -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200/90 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold uppercase text-otomo-teal">Arquitetura OTOMO Recomendada</span>
+                <span id="deployTimeTag" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 font-semibold">Implantação: 7 a 14 dias</span>
+              </div>
+              <div id="archTitle" class="font-display font-bold text-sm text-otomo-navy">
+                Automação Cloud Enxuta + Webhooks Diretos
+              </div>
+              <p id="archDescription" class="text-xs text-slate-600 leading-relaxed">
+                Conectamos suas ferramentas atuais sem custo pesado de infraestrutura, automatizando alertas, planilhas e atendimento desde o primeiro dia.
+              </p>
+            </div>
+
+            <div class="pt-1">
+              <button onclick="openDiagnosticModalWithScenario()" class="w-full py-3.5 px-5 rounded-xl bg-otomo-navy hover:bg-otomo-deep text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>Projetar Esta Solução Para Minha Empresa</span>
+                <svg class="w-4 h-4 text-otomo-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Output Dinâmico (7 colunas) -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <!-- 3 KPIs Calculados -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-otomo-navy text-white">
+                <div class="text-xs font-mono text-otomo-cyan">TEMPO RECUPERADO</div>
+                <div id="kpiHoursSaved" class="font-display font-extrabold text-2xl sm:text-3xl mt-1">136h<span class="text-sm font-normal text-slate-300">/mês</span></div>
+                <div class="text-[11px] text-slate-400 mt-1">Devolvidas para o negócio</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-mono text-otomo-teal">PRECISÃO LÓGICA</div>
+                <div id="kpiErrorDrop" class="font-display font-extrabold text-2xl sm:text-3xl text-otomo-navy mt-1">99.6%</div>
+                <div class="text-[11px] text-slate-500 mt-1">Validação sem erro humano</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-mono text-otomo-teal">GANHO DE VELOCIDADE</div>
+                <div id="kpiSpeedGain" class="font-display font-extrabold text-2xl sm:text-3xl text-otomo-navy mt-1">22x</div>
+                <div class="text-[11px] text-slate-500 mt-1">Execução em milissegundos</div>
+              </div>
+            </div>
+
+            <!-- Comparativo Visual: Antes vs Depois -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Antes -->
+              <div class="p-5 rounded-2xl bg-rose-50/50 border border-rose-200/70">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-mono font-semibold text-rose-700 uppercase">Antes • Processo Manual</span>
+                  <span class="text-xs font-mono text-rose-600" id="beforeTimeTag">~45 min/ciclo</span>
+                </div>
+                <ul id="beforeStepsList" class="space-y-2 text-xs text-slate-700">
+                  <!-- Preenchido via JS -->
+                </ul>
+              </div>
+
+              <!-- Depois -->
+              <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-mono font-semibold text-otomo-teal uppercase">Depois • Fluxo OTOMO</span>
+                  <span class="text-xs font-mono text-emerald-700 font-semibold" id="afterTimeTag">0.4s autônomo</span>
+                </div>
+                <ul id="afterStepsList" class="space-y-2 text-xs text-slate-800 font-medium">
+                  <!-- Preenchido via JS -->
+                </ul>
+              </div>
+            </div>
+
+            <!-- Nota de Escalabilidade Contínua -->
+            <div class="p-4 rounded-2xl bg-slate-900 text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-otomo-cyan shrink-0"></span>
+                <span id="scaleFootNote">Comece enxuto hoje: toda arquitetura OTOMO nasce pronta para multiplicar o volume sem precisar refazer o sistema.</span>
+              </div>
+              <span class="font-mono text-otomo-cyan shrink-0">Escala Elástica</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SOLUÇÕES SOB MEDIDA (BENTO GRID) ==================== -->
+  <section id="solucoes" class="py-20 lg:py-28 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-otomo-teal">Capacidades Técnicas</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-otomo-navy mt-2 tracking-tight">
+          Soluções sob medida para crescer sem inflar a operação.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg mt-3">
+          Construímos desde automações ágeis para operações enxutas até plataformas corporativas de alta criticidade.
         </p>
+      </div>
 
-        <p>
-          <label for="pessoas">Número de pessoas:</label><br>
-          <input type="number" id="pessoas" name="pessoas" min="1" max="10" value="2" required>
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-12">
+        
+        <!-- Card Grande 1 (7 cols) -->
+        <div class="reveal md:col-span-7 p-8 rounded-3xl bg-otomo-navy text-white relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute right-0 bottom-0 w-64 h-64 bg-otomo-cyan/10 rounded-full blur-2xl pointer-events-none group-hover:bg-otomo-cyan/20 transition-all"></div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 font-mono text-xs text-otomo-cyan mb-5">
+              <span>Core Engineering</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Plataformas Web & Sistemas Internos</h3>
+            <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">
+              Substituímos planilhas pesadas e sistemas legados engessados por aplicações web rápidas, responsivas e desenhadas exatamente para a regra de negócio da sua operação.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800">Portais B2B</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800">ERPs Modulares</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800">Gestão Operacional</span>
+          </div>
+        </div>
+
+        <!-- Card 2 (5 cols) -->
+        <div class="reveal md:col-span-5 p-8 rounded-3xl bg-otomo-surface border border-slate-200/90 hover:border-otomo-cyan/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-otomo-teal/10 text-otomo-teal flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-otomo-navy">Integrações & Orquestração de APIs</h3>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+              Fazemos seus sistemas conversarem em tempo real. Conectamos meios de pagamento, logística, notas fiscais, CRMs e bancos de dados sem redigitação.
+            </p>
+          </div>
+          <div class="mt-6 font-mono text-xs text-otomo-teal">REST • Webhooks • Filas Assíncronas</div>
+        </div>
+
+        <!-- Card 3 (5 cols) -->
+        <div class="reveal md:col-span-5 p-8 rounded-3xl bg-otomo-surface border border-slate-200/90 hover:border-otomo-cyan/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-otomo-teal/10 text-otomo-teal flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-otomo-navy">Bots, Workflows & Automação Inteligente</h3>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+              Agentes autônomos e fluxos automatizados que leem documentos, respondem solicitações, atualizam cadastros e disparam alertas 24/7 sem pausas.
+            </p>
+          </div>
+          <div class="mt-6 font-mono text-xs text-otomo-teal">RPA Lógico • IA Aplicada • WhatsApp API</div>
+        </div>
+
+        <!-- Card Grande 4 (7 cols) -->
+        <div class="reveal md:col-span-7 p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-otomo-deep text-white relative overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-otomo-teal/25 border border-otomo-cyan/30 font-mono text-xs text-sky-300 mb-5">
+              <span>Visibilidade Total</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Dashboards & Inteligência Operacional</h3>
+            <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">
+              Transformamos dados espalhados em painéis executivos atualizados ao segundo. Acompanhe gargalos, SLA, faturamento e performance da operação com clareza absoluta.
+            </p>
+          </div>
+          <!-- Mini barra de métricas decorativa -->
+          <div class="mt-8 grid grid-cols-3 gap-3 bg-slate-950/50 p-4 rounded-2xl border border-slate-800/80 font-mono">
+            <div>
+              <div class="text-[11px] text-slate-400">SLA MÉDIO</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">99.4%</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">THROUGHPUT</div>
+              <div class="text-base font-bold text-otomo-cyan mt-0.5">14.2k/dia</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">RETRABALHO</div>
+              <div class="text-base font-bold text-white mt-0.5">0.0%</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DO GARGALO À SOLUÇÃO EM 4 ETAPAS ==================== -->
+  <section id="metodologia" class="py-20 lg:py-28 bg-otomo-navy text-white bg-tech-grid-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-otomo-cyan">Metodologia Enxuta</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 tracking-tight">
+          Do gargalo à operação autônoma em 4 etapas.
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg mt-3">
+          Um processo direto, transparente e orientado a resultados rápidos, sem burocracia de consultorias tradicionais.
         </p>
+      </div>
 
-        <p>
-          <label for="ambiente">Preferência de ambiente:</label><br>
-          <select id="ambiente" name="ambiente">
-            <option value="salao">Salão Principal</option>
-            <option value="coworking">Área Coworking (com tomadas)</option>
-            <option value="varanda">Varanda Externa</option>
-          </select>
-        </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+        
+        <!-- Etapa 01 -->
+        <div class="reveal p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-otomo-cyan/50 transition-all">
+          <div class="font-mono text-sm font-bold text-otomo-cyan mb-3">01. RAIO-X LÓGICO</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Desconstrução do Fluxo</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Analisamos como o trabalho acontece hoje, identificamos pontos de atrito e isolamos tudo o que pode ser automatizado.
+          </p>
+        </div>
 
-        <button type="submit">Confirmar Reserva</button>
-      </form>
-    </section>
+        <!-- Etapa 02 -->
+        <div class="reveal p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-otomo-cyan/50 transition-all">
+          <div class="font-mono text-sm font-bold text-otomo-cyan mb-3">02. ARQUITETURA ENXUTA</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Desenho Sem Gorduras</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Projetamos o fluxo ideal, definindo integrações, regras de negócio e protótipos navegáveis antes de escalar o código.
+          </p>
+        </div>
 
-  </main>
+        <!-- Etapa 03 -->
+        <div class="reveal p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-otomo-cyan/50 transition-all">
+          <div class="font-mono text-sm font-bold text-otomo-cyan mb-3">03. ENGENHARIA ÁGIL</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Entregas Contínuas</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Desenvolvimento modular com validações semanais. Você acompanha a evolução real do sistema desde os primeiros dias.
+          </p>
+        </div>
 
-  <hr>
+        <!-- Etapa 04 -->
+        <div class="reveal p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-otomo-cyan/50 transition-all">
+          <div class="font-mono text-sm font-bold text-otomo-cyan mb-3">04. OPERAÇÃO AUTÔNOMA</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Escala & Monitoramento</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Implantação segura, telemetria em tempo real e evolução contínua para acompanhar o crescimento da sua empresa.
+          </p>
+        </div>
 
-  <!-- Conteúdo complementar lateral -->
-  <aside>
-    <h3>Dica do Barista</h3>
-    <p>Experimente pedir seu café coado no método V60 para sentir melhor a acidez natural do grão.</p>
-  </aside>
+      </div>
+    </div>
+  </section>
 
-  <hr>
+  <!-- ==================== 7. CTA FINAL & DIAGNÓSTICO RÁPIDO ==================== -->
+  <section class="py-20 lg:py-28 bg-otomo-surface">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal rounded-3xl bg-white border border-slate-200/90 shadow-soft p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <div class="lg:col-span-6 space-y-4">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-otomo-teal">Próximo Passo</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-otomo-navy tracking-tight">
+              Qual processo está freando a velocidade da sua empresa hoje?
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Envie seu cenário em menos de 1 minuto. Nossa equipe de engenharia analisa o fluxo e apresenta um plano lógico de automação sob medida para o seu porte.
+            </p>
+            <div class="pt-2 space-y-2 text-xs font-medium text-slate-600">
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center">✓</span>
+                <span>Diagnóstico técnico direto com engenheiros de software</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center">✓</span>
+                <span>Soluções adaptadas para pequenas, médias e grandes operações</span>
+              </div>
+            </div>
+          </div>
 
-  <!-- Rodapé com informações de contato semânticas -->
-  <footer>
-    <address>
-      Rua dos Desenvolvedores, 123 - São Paulo, SP<br>
-      Telefone: <a href="tel:+5511999999999">(11) 99999-9999</a>
-    </address>
-    <p><small>&copy; 2026 Cafeteria Grão &amp; Código. Projeto de portfólio em HTML5 puro.</small></p>
+          <!-- Formulário Embutido -->
+          <div class="lg:col-span-6">
+            <form id="inlineDiagnosticForm" class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Seu Nome</label>
+                <input type="text" required placeholder="Ex: Carlos Mendes" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Corporativo</label>
+                  <input type="email" required placeholder="voce@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp</label>
+                  <input type="tel" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Porte da Operação</label>
+                  <select id="inlineTierSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal">
+                    <option value="Pequeno Negócio (1-10 pessoas)">Pequeno Negócio (1-10)</option>
+                    <option value="Média Empresa (11-80 pessoas)">Média Empresa (11-80)</option>
+                    <option value="Grande Operação (80+ pessoas)">Grande Operação (80+)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Processo Prioritário</label>
+                  <select id="inlineProcessSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal">
+                    <option value="Cotação & Logística">Cotação & Logística</option>
+                    <option value="Atendimento & Triagem">Atendimento & Triagem</option>
+                    <option value="Conciliação Financeira">Conciliação Financeira</option>
+                    <option value="Estoque & Pedidos">Estoque & Pedidos</option>
+                    <option value="Sistema Sob Medida">Sistema Sob Medida</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-otomo-navy hover:bg-otomo-deep text-white font-semibold text-sm shadow-md transition-all cursor-pointer">
+                Solicitar Arquitetura & Diagnóstico
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. RODAPÉ CORPORATIVO ==================== -->
+  <footer class="bg-otomo-navy text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800/80">
+        
+        <!-- Marca -->
+        <div class="flex items-center gap-3.5">
+          <svg viewBox="0 0 120 105" class="w-11 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 35 42 A 28 28 0 0 1 82 24" stroke="#56B4D3" stroke-width="6.2" stroke-linecap="round"/>
+            <path d="M 88 53 A 28 28 0 0 1 39 78" stroke="#2B86AD" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 65 51 L 103 18" stroke="#7DD3FC" stroke-width="5.8" stroke-linecap="round"/>
+            <path d="M 48 51 L 19 75" stroke="#56B4D3" stroke-width="5.6" stroke-linecap="round"/>
+            <circle cx="63" cy="52.5" r="6.2" fill="#0F172A" stroke="#56B4D3" stroke-width="3.6"/>
+            <circle cx="105.5" cy="15.5" r="6.8" fill="#0F172A" stroke="#7DD3FC" stroke-width="3.8"/>
+            <circle cx="50" cy="49.5" r="6.2" fill="#0F172A" stroke="#56B4D3" stroke-width="3.6"/>
+            <circle cx="16" cy="77.5" r="5.8" fill="#0F172A" stroke="#2B86AD" stroke-width="3.5"/>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-xl tracking-[0.14em] text-white">OTOMO</span>
+            <span class="text-xs text-slate-400 mt-1">Software Solutions • Engenharia & Automação</span>
+          </div>
+        </div>
+
+        <!-- Links Institucionais -->
+        <div class="flex flex-wrap gap-6 text-sm">
+          <a href="#logica" class="hover:text-white transition-colors">Como Pensamos</a>
+          <a href="#simulador" class="hover:text-white transition-colors">Simulador de Escala</a>
+          <a href="#solucoes" class="hover:text-white transition-colors">Soluções</a>
+          <a href="#metodologia" class="hover:text-white transition-colors">Metodologia</a>
+          <button onclick="openDiagnosticModal()" class="text-otomo-cyan hover:text-sky-300 transition-colors cursor-pointer">Contato</button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 OTOMO Software Solutions. Todos os direitos reservados.</div>
+        <div class="flex items-center gap-4 font-mono">
+          <span>São Paulo, SP – Brasil</span>
+          <span>•</span>
+          <span>contato@otomo.com.br</span>
+        </div>
+      </div>
+    </div>
   </footer>
 
+  <!-- ==================== MODAL INTERATIVO DE DIAGNÓSTICO & CONFIRMAÇÃO ==================== -->
+  <div id="diagnosticModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeDiagnosticModal()" aria-label="Fechar" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Estado 1: Formulário do Modal -->
+      <div id="modalFormContainer">
+        <div class="inline-flex items-center gap-1.5 font-mono text-xs text-otomo-teal bg-otomo-teal/10 px-2.5 py-1 rounded-md mb-3">
+          Diagnóstico Técnico OTOMO
+        </div>
+        <h3 class="font-display font-bold text-2xl text-otomo-navy">Vamos desenhar seu fluxo autônomo</h3>
+        <p class="text-sm text-slate-600 mt-1.5">Preencha os dados abaixo para receber uma análise lógica adaptada ao porte da sua operação.</p>
+
+        <form id="modalDiagnosticForm" class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome / Empresa</label>
+            <input id="modalNameInput" type="text" required placeholder="Ex: Ana Paula — LogTech Brasil" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail ou WhatsApp</label>
+            <input id="modalContactInput" type="text" required placeholder="ana@logtech.com.br ou (11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Porte da Operação</label>
+              <select id="modalTierSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal">
+                <option value="Pequeno Negócio">Pequeno Negócio (1-10)</option>
+                <option value="Média Empresa">Média Empresa (11-80)</option>
+                <option value="Grande Operação">Grande Operação (80+)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Área / Processo</label>
+              <select id="modalScenarioSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-otomo-teal">
+                <option value="Cotação & Logística">Cotação & Logística</option>
+                <option value="Atendimento & Triagem">Atendimento & Triagem</option>
+                <option value="Conciliação Financeira">Conciliação Financeira</option>
+                <option value="Estoque & Pedidos">Estoque & Pedidos</option>
+                <option value="Plataforma Web Sob Medida">Plataforma Web Sob Medida</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-otomo-navy hover:bg-otomo-deep text-white font-semibold text-sm shadow-md transition-all cursor-pointer">
+            Gerar Protocolo de Diagnóstico
+          </button>
+        </form>
+      </div>
+
+      <!-- Estado 2: Confirmação Personalizada -->
+      <div id="modalSuccessContainer" class="hidden text-center py-4 space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="font-mono text-xs text-otomo-teal" id="protocolCode">PROTOCOLO #OTM-8492</div>
+        <h3 class="font-display font-bold text-2xl text-otomo-navy">Solicitação Registrada com Sucesso</h3>
+        <p id="successSummaryText" class="text-sm text-slate-600 leading-relaxed">
+          Nossa engenharia já recebeu os parâmetros do seu fluxo e entrará em contato em breve com o mapeamento inicial.
+        </p>
+        <div class="pt-2">
+          <button onclick="closeDiagnosticModal()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors cursor-pointer">
+            Voltar para o site
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+  <script>
+    // 1. Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Animação de Entrada (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Interatividade do Card da Hero Section
+    const triggerPulseBtn = document.getElementById('triggerPulseBtn');
+    const heroInputStatus = document.getElementById('heroInputStatus');
+    const heroLatencyBadge = document.getElementById('heroLatencyBadge');
+    const heroLiveLog = document.getElementById('heroLiveLog');
+
+    const sampleRuns = [
+      { events: '312 eventos/min', latency: '0.06s • 0 erros', log: '[OK] 312 pedidos conciliados e faturados automaticamente' },
+      { events: '185 eventos/min', latency: '0.05s • 0 erros', log: '[OK] Cotações calculadas e enviadas via API em 50ms' },
+      { events: '420 eventos/min', latency: '0.09s • 0 erros', log: '[OK] Estoque sincronizado entre ERP e canais de venda' }
+    ];
+    let runIndex = 0;
+
+    triggerPulseBtn.addEventListener('click', () => {
+      const current = sampleRuns[runIndex % sampleRuns.length];
+      runIndex++;
+      heroInputStatus.textContent = 'Processando...';
+      setTimeout(() => {
+        heroInputStatus.textContent = current.events;
+        heroLatencyBadge.textContent = current.latency;
+        heroLiveLog.innerHTML = `<span>${current.log}</span><span class="text-otomo-cyan">100% Automatizado</span>`;
+      }, 280);
+    });
+
+    // 4. Simulador de Escala & Transformação de Processos (Pequenos a Grandes Negócios)
+    const tiersData = {
+      pequeno: {
+        label: 'Pequeno Negócio',
+        subtitle: 'Foco: Agilidade imediata sem depender de equipe interna de TI',
+        defaultTeam: 3,
+        defaultHours: 12,
+        deployTime: 'Implantação: 7 a 14 dias',
+        archTitle: 'Automação Cloud Enxuta + Webhooks Diretos',
+        archDesc: 'Conectamos suas ferramentas atuais (WhatsApp, planilhas, emissor fiscal e gateways) sem infraestrutura pesada, eliminando trabalho braçal desde a primeira semana.',
+        speedBonus: '',
+        footNote: 'Comece enxuto hoje: toda arquitetura OTOMO nasce pronta para multiplicar o volume sem precisar refazer o sistema.'
+      },
+      medio: {
+        label: 'Média Empresa',
+        subtitle: 'Foco: Integração total entre departamentos e fim dos silos de dados',
+        defaultTeam: 12,
+        defaultHours: 15,
+        deployTime: 'Implantação: 3 a 5 semanas',
+        archTitle: 'Orquestração ERP/CRM + Painel Operacional Real-Time',
+        archDesc: 'Criamos uma camada lógica central que sincroniza vendas, financeiro, estoque e atendimento automaticamente, com dashboards gerenciais ao vivo.',
+        speedBonus: ' (Integrado)',
+        footNote: 'Sincronize equipes em crescimento sem precisar dobrar o quadro administrativo para dar conta do volume.'
+      },
+      grande: {
+        label: 'Grande Operação',
+        subtitle: 'Foco: Alta disponibilidade, processamento paralelo e regras críticas 24/7',
+        defaultTeam: 35,
+        defaultHours: 18,
+        deployTime: 'Implantação: Sprints Modulares',
+        archTitle: 'Microsserviços Escaláveis + Filas Assíncronas & Telemetria',
+        archDesc: 'Arquitetura distribuída para milhares de requisições por minuto, tolerância a falhas, auditoria completa de logs e integração profunda com sistemas legados.',
+        speedBonus: ' (Alta Escala)',
+        footNote: 'Arquitetura preparada para picos de demanda, SLA rigoroso e governança total de dados em escala enterprise.'
+      }
+    };
+
+    const scenariosData = {
+      cotacao: {
+        title: 'Cotação & Logística',
+        efficiencyRate: 0.88,
+        speedMultiplier: '22x',
+        beforeTime: '~45 min/cotação',
+        afterTime: '0.4s autônomo',
+        before: [
+          'Consulta manual em múltiplas tabelas de transportadoras',
+          'Cálculo de cubagem, prazo e impostos em planilha',
+          'Digitação manual do pedido e rastreio no sistema',
+          'Demora no retorno comercial ao cliente'
+        ],
+        after: [
+          'Leitura instantânea de CEP, peso e cubagem via API',
+          'Seleção lógica automática do menor custo/prazo',
+          'Emissão integrada de pedido, etiqueta e rastreio',
+          'Resposta enviada ao cliente em milissegundos'
+        ]
+      },
+      atendimento: {
+        title: 'Atendimento & Triagem',
+        efficiencyRate: 0.84,
+        speedMultiplier: '30x',
+        beforeTime: '~25 min/lead',
+        afterTime: '1.2s autônomo',
+        before: [
+          'Mensagens acumuladas sem classificação de prioridade',
+          'Perguntas repetitivas respondidas manualmente',
+          'Cadastro manual de contatos e histórico no CRM',
+          'Perda de oportunidades fora do horário comercial'
+        ],
+        after: [
+          'Triagem lógica 24/7 com identificação de intenção',
+          'Enriquecimento automático de dados no CRM',
+          'Agendamento direto na agenda do especialista',
+          'Resumo estruturado entregue antes do contato'
+        ]
+      },
+      financeiro: {
+        title: 'Conciliação Financeira',
+        efficiencyRate: 0.92,
+        speedMultiplier: '40x',
+        beforeTime: '~3h/dia',
+        afterTime: '0.2s/transação',
+        before: [
+          'Conferência linha a linha de extratos, PIX e boletos',
+          'Emissão manual de Notas Fiscais uma a uma',
+          'Risco de digitação incorreta de valores e vencimentos',
+          'Fechamento mensal lento e sujeito a retrabalho'
+        ],
+        after: [
+          'Baixa automática via Webhook bancário em tempo real',
+          'Emissão e envio autônomo de NF-e para o cliente',
+          'Alerta lógico apenas para divergências reais',
+          'Fluxo de caixa atualizado ao segundo'
+        ]
+      },
+      estoque: {
+        title: 'Estoque & Pedidos',
+        efficiencyRate: 0.86,
+        speedMultiplier: '19x',
+        beforeTime: '~35 min/lote',
+        afterTime: '0.3s autônomo',
+        before: [
+          'Atualização manual de saldo entre canais de venda',
+          'Risco de vender item já esgotado no estoque físico',
+          'Planilhas paralelas para compras e reposição',
+          'Separação sem roteirização lógica'
+        ],
+        after: [
+          'Sincronização instantânea multicanal em nuvem',
+          'Reserva lógica imediata no ato da compra',
+          'Gatilho automático de reposição por estoque mínimo',
+          'Roteirização inteligente para expedição'
+        ]
+      }
+    };
+
+    let currentTierKey = 'pequeno';
+    let currentScenarioKey = 'cotacao';
+
+    const tierSubtitleBadge = document.getElementById('tierSubtitleBadge');
+    const deployTimeTag = document.getElementById('deployTimeTag');
+    const archTitle = document.getElementById('archTitle');
+    const archDescription = document.getElementById('archDescription');
+    const scaleFootNote = document.getElementById('scaleFootNote');
+
+    const hoursSlider = document.getElementById('hoursSlider');
+    const teamSlider = document.getElementById('teamSlider');
+    const hoursValue = document.getElementById('hoursValue');
+    const teamValue = document.getElementById('teamValue');
+    const kpiHoursSaved = document.getElementById('kpiHoursSaved');
+    const kpiErrorDrop = document.getElementById('kpiErrorDrop');
+    const kpiSpeedGain = document.getElementById('kpiSpeedGain');
+    const beforeTimeTag = document.getElementById('beforeTimeTag');
+    const afterTimeTag = document.getElementById('afterTimeTag');
+    const beforeStepsList = document.getElementById('beforeStepsList');
+    const afterStepsList = document.getElementById('afterStepsList');
+
+    function updateSimulator() {
+      const tier = tiersData[currentTierKey];
+      const data = scenariosData[currentScenarioKey];
+      const weeklyHours = parseInt(hoursSlider.value, 10);
+      const teamSize = parseInt(teamSlider.value, 10);
+
+      // Atualiza textos do porte selecionado
+      tierSubtitleBadge.textContent = tier.subtitle;
+      deployTimeTag.textContent = tier.deployTime;
+      archTitle.textContent = tier.archTitle;
+      archDescription.textContent = tier.archDesc;
+      scaleFootNote.textContent = tier.footNote;
+
+      // Atualiza sliders e métricas
+      hoursValue.textContent = `${weeklyHours}h / sem`;
+      teamValue.textContent = teamSize === 1 ? '1 pessoa' : `${teamSize} pessoas`;
+
+      const monthlyManualHours = weeklyHours * teamSize * 4.3;
+      const savedHours = Math.round(monthlyManualHours * data.efficiencyRate);
+
+      kpiHoursSaved.innerHTML = `${savedHours}h<span class="text-sm font-normal text-slate-300">/mês</span>`;
+      kpiErrorDrop.textContent = '99.6%';
+      kpiSpeedGain.textContent = data.speedMultiplier;
+      beforeTimeTag.textContent = data.beforeTime;
+      afterTimeTag.textContent = data.afterTime + tier.speedBonus;
+
+      beforeStepsList.innerHTML = data.before
+        .map(step => `<li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">✕</span><span>${step}</span></li>`)
+        .join('');
+
+      afterStepsList.innerHTML = data.after
+        .map(step => `<li class="flex items-start gap-2"><span class="text-emerald-600 mt-0.5">✓</span><span>${step}</span></li>`)
+        .join('');
+    }
+
+    // Eventos dos botões de Porte da Operação
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.classList.remove('active', 'border-2', 'border-otomo-teal', 'bg-sky-50/60');
+          b.classList.add('border', 'border-slate-200', 'bg-slate-50/70');
+          const badge = b.querySelector('span:first-child');
+          badge.classList.remove('bg-otomo-teal', 'text-white');
+          badge.classList.add('bg-slate-200', 'text-slate-700');
+        });
+
+        btn.classList.add('active', 'border-2', 'border-otomo-teal', 'bg-sky-50/60');
+        btn.classList.remove('border', 'border-slate-200', 'bg-slate-50/70');
+        const activeBadge = btn.querySelector('span:first-child');
+        activeBadge.classList.remove('bg-slate-200', 'text-slate-700');
+        activeBadge.classList.add('bg-otomo-teal', 'text-white');
+
+        currentTierKey = btn.dataset.tier;
+        const tierDefaults = tiersData[currentTierKey];
+        teamSlider.value = tierDefaults.defaultTeam;
+        hoursSlider.value = tierDefaults.defaultHours;
+        updateSimulator();
+      });
+    });
+
+    // Eventos dos botões de Cenário
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-btn').forEach(b => {
+          b.classList.remove('active', 'border-2', 'border-otomo-navy', 'bg-otomo-navy', 'text-white');
+          b.classList.add('border', 'border-slate-200', 'bg-slate-50', 'text-slate-800');
+          b.querySelector('div:last-child').classList.remove('text-slate-300');
+          b.querySelector('div:last-child').classList.add('text-slate-500');
+        });
+
+        btn.classList.add('active', 'border-2', 'border-otomo-navy', 'bg-otomo-navy', 'text-white');
+        btn.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'text-slate-800');
+        btn.querySelector('div:last-child').classList.remove('text-slate-500');
+        btn.querySelector('div:last-child').classList.add('text-slate-300');
+
+        currentScenarioKey = btn.dataset.scenario;
+        updateSimulator();
+      });
+    });
+
+    hoursSlider.addEventListener('input', updateSimulator);
+    teamSlider.addEventListener('input', updateSimulator);
+    updateSimulator();
+
+    // 5. Controle do Modal de Diagnóstico
+    const diagnosticModal = document.getElementById('diagnosticModal');
+    const modalFormContainer = document.getElementById('modalFormContainer');
+    const modalSuccessContainer = document.getElementById('modalSuccessContainer');
+    const modalScenarioSelect = document.getElementById('modalScenarioSelect');
+    const modalTierSelect = document.getElementById('modalTierSelect');
+
+    function openDiagnosticModal() {
+      modalFormContainer.classList.remove('hidden');
+      modalSuccessContainer.classList.add('hidden');
+      diagnosticModal.classList.remove('hidden');
+      diagnosticModal.classList.add('flex');
+    }
+
+    function openDiagnosticModalWithScenario() {
+      modalScenarioSelect.value = scenariosData[currentScenarioKey].title;
+      modalTierSelect.value = tiersData[currentTierKey].label;
+      openDiagnosticModal();
+    }
+
+    function closeDiagnosticModal() {
+      diagnosticModal.classList.add('hidden');
+      diagnosticModal.classList.remove('flex');
+    }
+
+    diagnosticModal.addEventListener('click', (e) => {
+      if (e.target === diagnosticModal) closeDiagnosticModal();
+    });
+
+    function showSuccessProtocol(name, tierName, processName) {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('protocolCode').textContent = `PROTOCOLO #OTM-${randomNum}`;
+      document.getElementById('successSummaryText').textContent = 
+        `Recebemos os dados de ${name} (${tierName}) para automação do fluxo "${processName}". Nossa equipe de arquitetura retornará em breve com o desenho técnico inicial.`;
+
+      modalFormContainer.classList.add('hidden');
+      modalSuccessContainer.classList.remove('hidden');
+      diagnosticModal.classList.remove('hidden');
+      diagnosticModal.classList.add('flex');
+    }
+
+    document.getElementById('modalDiagnosticForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalNameInput').value;
+      const tier = modalTierSelect.value;
+      const proc = modalScenarioSelect.value;
+      showSuccessProtocol(name, tier, proc);
+      e.target.reset();
+    });
+
+    document.getElementById('inlineDiagnosticForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = e.target.querySelector('input[type="text"]').value;
+      const tier = document.getElementById('inlineTierSelect').value;
+      const proc = document.getElementById('inlineProcessSelect').value;
+      showSuccessProtocol(nameInput, tier, proc);
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
